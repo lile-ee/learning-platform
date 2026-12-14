@@ -1,0 +1,31 @@
+<h2>Assignments for <%= @course.title %></h2>
+<%= form_with url: course_assignments_path(@course), method: :get, local: false do |form| %>
+  <%= form.text_field :filter, value: params[:filter], placeholder: "Search assignment" %>
+  <%= submit_tag "Search" %>
+<% end %>
+<table>
+  <thead>
+    <tr>
+      <th><%= link_to "Title", course_assignments_path(@course, sort: "title") %></th>
+      <th>Due date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @assignments.each do |a| %>
+      <tr>
+        <td><%= link_to a.title, [@course, a] %></td>
+        <td><%= a.due_date %></td>
+        <td>
+          <%= link_to "Show", [@course, a] %>
+          <%= link_to "Edit", edit_course_assignment_path(@course, a) %>
+          <%= link_to "Destroy", [@course, a], method: :delete, data: { confirm: "Sure?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<br>
+<%= link_to "New Assignment", new_course_assignment_path(@course) %>
+<br>
+<%= link_to "Back to course", @course %>

@@ -1,0 +1,6 @@
+<h1><%= @assignment.title %></h1>
+<p>Due date: <%= @assignment.due_date %></p>
+<br>
+<%= link_to "Edit", edit_course_assignment_path(@course, @assignment) %>
+<br>
+<%= link_to "Back to assignments", course_assignments_path(@course) %>
